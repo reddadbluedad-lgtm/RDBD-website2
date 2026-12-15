@@ -1,0 +1,892 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Red Dad Blue Dad — Official Creator Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#07090F',
+            surface: '#0E1320',
+            card: '#131A2B',
+            redDad: '#EF4444',
+            blueDad: '#3B82F6',
+            cyanGlow: '#22D3EE',
+            brass: '#F59E0B',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #07090F;
+      color: #F1F5F9;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #EF4444 0%, #A855F7 50%, #3B82F6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .split-border {
+      position: relative;
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.14), rgba(59, 130, 246, 0.14));
+    }
+    .split-glow {
+      box-shadow: -8px 0 32px -12px rgba(239, 68, 68, 0.35), 8px 0 32px -12px rgba(59, 130, 246, 0.35);
+    }
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blueDad/30 selection:text-white overflow-x-hidden">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-obsidian/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <svg class="h-8 w-8 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="10" fill="#0E1320" stroke="url(#rdbdGrad)" stroke-width="2.5"/>
+          <path d="M12 13H19C21.2 13 22.5 14.2 22.5 16.2C22.5 17.8 21.5 18.9 20 19.3L23 27H19.6L17 20H15V27H12V13Z" fill="#EF4444"/>
+          <path d="M25 13H28V27H25V13Z" fill="#3B82F6"/>
+          <circle cx="26.5" cy="10" r="1.5" fill="#22D3EE"/>
+          <defs>
+            <linearGradient id="rdbdGrad" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#EF4444"/>
+              <stop offset="1" stop-color="#3B82F6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="leading-tight">
+          <span class="font-display text-base font-bold tracking-tight text-white sm:text-lg">Red Dad Blue Dad</span>
+          <span class="hidden text-[11px] text-slate-400 sm:block">Deeper than crypto &amp; blockchains</span>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-6 text-sm font-medium text-slate-300 md:flex">
+        <a href="#masterclass" class="hover:text-white transition-colors">Masterclass</a>
+        <a href="#book" class="hover:text-white transition-colors">Book</a>
+        <a href="#library" class="hover:text-white transition-colors">Library</a>
+        <a href="#universe" class="hover:text-white transition-colors">The Cast</a>
+        <a href="#channels" class="hover:text-white transition-colors">Channels</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="openLinksModalBtn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-surface px-3 py-2 text-xs font-medium text-slate-200 hover:border-slate-500 hover:bg-card transition-colors">
+          <i data-lucide="sliders-horizontal" class="h-3.5 w-3.5 text-cyanGlow"></i>
+          <span class="hidden sm:inline">Edit Links</span>
+        </button>
+        <a href="https://payhip.com/b/MCZ6K" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-redDad to-blueDad px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:opacity-90 transition-opacity">
+          <span>Masterclass</span>
+          <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="inline-flex items-center justify-center rounded-lg border border-slate-700 p-2 text-slate-300 hover:text-white md:hidden">
+          <i data-lucide="menu" class="h-4 w-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden border-t border-slate-800 bg-surface px-4 py-3 md:hidden">
+      <div class="flex flex-col gap-2 text-sm font-medium text-slate-300">
+        <a href="#masterclass" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-card hover:text-white">Masterclass</a>
+        <a href="#book" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-card hover:text-white">Book</a>
+        <a href="#library" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-card hover:text-white">Content Library</a>
+        <a href="#universe" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-card hover:text-white">The Cast</a>
+        <a href="#channels" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-card hover:text-white">All Channels</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden border-b border-slate-800/80 grid-bg">
+      <div class="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-redDad/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-blueDad/15 blur-3xl"></div>
+
+      <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+        <div class="mx-auto max-w-3xl text-center">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-slate-700/80 bg-surface/90 px-3.5 py-1 text-xs font-medium text-slate-300">
+            <span class="h-2 w-2 rounded-full bg-redDad"></span>
+            <span>Financial Literacy</span>
+            <span class="text-slate-600">&bull;</span>
+            <span>Blockchain</span>
+            <span class="text-slate-600">&bull;</span>
+            <span>AI Storytelling</span>
+            <span class="h-2 w-2 rounded-full bg-blueDad"></span>
+          </div>
+
+          <h1 class="font-display text-4xl font-bold tracking-tight text-white sm:text-6xl">
+            One Spot for Everything <span class="gradient-text">Red Dad Blue Dad</span>
+          </h1>
+
+          <p class="mt-4 text-base italic text-slate-300 sm:text-lg">
+            &ldquo;If you got eyes to see and ears to listen&hellip; are you connecting the dots?&rdquo;
+          </p>
+          <p class="mt-2 text-sm text-slate-400 sm:text-base">
+            Courses, books, investigative video series, podcasts, and AI-powered storytelling&mdash;organized in one central hub.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a href="https://payhip.com/b/MCZ6K" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-redDad to-blueDad px-6 py-3 text-sm font-semibold text-white shadow-lg hover:opacity-95 transition-opacity">
+              <i data-lucide="sparkles" class="h-4 w-4"></i>
+              <span>Get the Connect the Dots Masterclass</span>
+            </a>
+            <a href="#library" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-surface px-6 py-3 text-sm font-semibold text-slate-200 hover:border-slate-500 hover:bg-card transition-colors">
+              <i data-lucide="play-circle" class="h-4 w-4 text-cyanGlow"></i>
+              <span>Browse Series &amp; Episodes</span>
+            </a>
+          </div>
+
+          <!-- Quick Link Pill Bar -->
+          <div id="heroChannelPills" class="mt-10 flex flex-wrap items-center justify-center gap-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Masterclass Section -->
+    <section id="masterclass" class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <div class="rounded-2xl border border-slate-800 bg-surface p-6 sm:p-8 split-glow">
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+          <div class="max-w-xl">
+            <div class="inline-flex items-center gap-2 rounded-md bg-redDad/15 px-2.5 py-1 text-xs font-semibold text-redDad">
+              <i data-lucide="graduation-cap" class="h-3.5 w-3.5"></i>
+              <span>FLAGSHIP BUNDLE ON PAYHIP</span>
+            </div>
+            <h2 class="mt-3 font-display text-2xl font-bold text-white sm:text-3xl">
+              The Connect the Dots Masterclass
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              A 5-module curriculum breaking down legacy money rails, blockchain infrastructure, market psychology, and no-code AI production&mdash;guided by Blocky, Detective Timeclock, Cryptide, and RDBD.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <a href="https://payhip.com/b/MCZ6K" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-obsidian hover:bg-slate-200 transition-colors">
+                <span>Access on Payhip</span>
+                <i data-lucide="external-link" class="h-4 w-4"></i>
+              </a>
+              <span class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-card px-4 py-2.5 text-xs font-medium text-slate-300">
+                <i data-lucide="layers" class="h-3.5 w-3.5 text-blueDad"></i>
+                5 Modules &bull; Self-Paced
+              </span>
+            </div>
+          </div>
+
+          <!-- Interactive Module Tabs -->
+          <div class="w-full lg:max-w-xl">
+            <div id="moduleTabs" class="flex flex-wrap gap-2 mb-3"></div>
+            <div id="moduleDetail" class="rounded-xl border border-slate-800 bg-card p-5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Book Spotlight Section -->
+    <section id="book" class="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
+      <div class="rounded-2xl border border-slate-800 bg-gradient-to-br from-surface via-surface to-card p-6 sm:p-8">
+        <div class="grid items-center gap-8 md:grid-cols-12">
+          <!-- Custom SVG Book Cover -->
+          <div class="md:col-span-4 flex justify-center">
+            <div class="relative w-52 rounded-xl border border-slate-700 bg-obsidian p-4 shadow-2xl">
+              <div class="aspect-[3/4] rounded-lg bg-gradient-to-br from-blueDad/30 via-obsidian to-redDad/30 border border-slate-700/70 p-4 flex flex-col justify-between">
+                <div class="text-[10px] font-semibold uppercase tracking-widest text-cyanGlow">Amazon KDP</div>
+                <div class="my-auto flex flex-col items-center text-center">
+                  <svg class="h-20 w-20 mb-3" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                    <rect x="16" y="18" width="48" height="44" rx="10" fill="#131A2B" stroke="#22D3EE" stroke-width="2.5"/>
+                    <rect x="24" y="28" width="32" height="16" rx="4" fill="#07090F"/>
+                    <circle cx="33" cy="36" r="3.5" fill="#22D3EE"/>
+                    <circle cx="47" cy="36" r="3.5" fill="#22D3EE"/>
+                    <path d="M32 50H48" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="40" y1="8" x2="40" y2="18" stroke="#EF4444" stroke-width="2.5"/>
+                    <circle cx="40" cy="7" r="3.5" fill="#EF4444"/>
+                  </svg>
+                  <div class="font-display text-sm font-bold leading-snug text-white">The Adventures of Block-E</div>
+                </div>
+                <div class="text-[10px] text-slate-400 text-center">Discovering AI &amp; the Chain of Blocks</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-8">
+            <div class="inline-flex items-center gap-2 rounded-md bg-blueDad/15 px-2.5 py-1 text-xs font-semibold text-blueDad">
+              <i data-lucide="book-open" class="h-3.5 w-3.5"></i>
+              <span>PUBLISHED BOOK</span>
+            </div>
+            <h2 class="mt-3 font-display text-2xl font-bold text-white sm:text-3xl">
+              The Adventures of Block-E: Discovering AI and the Chain of Blocks
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">
+              An illustrated, family-friendly introduction to artificial intelligence and blockchain fundamentals&mdash;making complex technology approachable for readers of all ages through Block-E's journey.
+            </p>
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <button type="button" data-channel="kdp" class="channel-action-btn inline-flex items-center gap-2 rounded-xl bg-blueDad px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 transition-colors">
+                <i data-lucide="shopping-bag" class="h-4 w-4"></i>
+                <span>Get the Book on Amazon</span>
+              </button>
+              <button id="openBookSynopsisBtn" type="button" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-surface px-4 py-2.5 text-sm font-medium text-slate-200 hover:bg-card transition-colors">
+                <i data-lucide="info" class="h-4 w-4 text-cyanGlow"></i>
+                <span>About This Book</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content Library Section -->
+    <section id="library" class="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">Content Library</h2>
+          <p class="mt-1 text-sm text-slate-400">Filter by pillar or search across videos, series, and investigations.</p>
+        </div>
+        <div class="relative w-full sm:w-72">
+          <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+          <input id="librarySearch" type="text" placeholder="Search episodes, topics..." class="w-full rounded-xl border border-slate-700 bg-surface py-2 pl-9 pr-3 text-sm text-white placeholder-slate-500 focus:border-blueDad focus:outline-none" />
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="categoryFilters" class="mt-5 flex flex-wrap gap-2"></div>
+
+      <!-- Library Grid -->
+      <div id="libraryGrid" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <div id="libraryEmpty" class="hidden mt-8 rounded-xl border border-slate-800 bg-surface p-8 text-center text-sm text-slate-400">
+        No matching series or episodes found. Try clearing your search or selecting "All".
+      </div>
+    </section>
+
+    <!-- Meet the Universe / Cast -->
+    <section id="universe" class="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
+      <div class="mb-6">
+        <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">Meet the Universe</h2>
+        <p class="mt-1 text-sm text-slate-400">Click any character to filter their featured series and lessons.</p>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-3">
+        <!-- Blocky -->
+        <button type="button" data-character="Blocky" class="character-card group text-left rounded-2xl border border-slate-800 bg-surface p-6 hover:border-cyanGlow/60 transition-colors">
+          <div class="flex items-center gap-4">
+            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-cyanGlow/10 border border-cyanGlow/30">
+              <svg class="h-10 w-10" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <rect x="8" y="10" width="32" height="28" rx="7" fill="#0E1320" stroke="#22D3EE" stroke-width="2"/>
+                <circle cx="19" cy="23" r="3" fill="#22D3EE"/>
+                <circle cx="29" cy="23" r="3" fill="#22D3EE"/>
+                <path d="M18 31H30" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-bold text-white group-hover:text-cyanGlow transition-colors">Blocky (Block-E)</h3>
+              <span class="text-xs font-medium text-cyanGlow">Educational Robot Mascot</span>
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-slate-300 leading-relaxed">
+            Breaks down Bitcoin dominance, stablecoins, debt traps, and how money moves into clear, visual lessons anyone can grasp.
+          </p>
+        </button>
+
+        <!-- Detective Timeclock -->
+        <button type="button" data-character="Detective Timeclock" class="character-card group text-left rounded-2xl border border-slate-800 bg-surface p-6 hover:border-brass/60 transition-colors">
+          <div class="flex items-center gap-4">
+            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-brass/10 border border-brass/30">
+              <svg class="h-10 w-10" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <circle cx="24" cy="26" r="13" fill="#0E1320" stroke="#F59E0B" stroke-width="2"/>
+                <path d="M24 19V26L29 29" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+                <rect x="21" y="9" width="6" height="4" rx="1" fill="#F59E0B"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-bold text-white group-hover:text-brass transition-colors">Detective Timeclock</h3>
+              <span class="text-xs font-medium text-brass">Cyber-Noir Investigator</span>
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-slate-300 leading-relaxed">
+            Follows the paper trail across market psychology, security breaches, legacy systems, and interactive mystery investigations.
+          </p>
+        </button>
+
+        <!-- Cryptide -->
+        <button type="button" data-character="Cryptide" class="character-card group text-left rounded-2xl border border-slate-800 bg-surface p-6 hover:border-redDad/60 transition-colors">
+          <div class="flex items-center gap-4">
+            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-redDad/10 border border-redDad/30">
+              <svg class="h-10 w-10" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <polygon points="24,6 40,16 40,32 24,42 8,32 8,16" fill="#0E1320" stroke="#EF4444" stroke-width="2"/>
+                <circle cx="24" cy="24" r="5" fill="#EF4444"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-bold text-white group-hover:text-redDad transition-colors">Cryptide</h3>
+              <span class="text-xs font-medium text-redDad">Creative Alter Ego</span>
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-slate-300 leading-relaxed">
+            Drives the AI-native visual storytelling, no-code production workflows, and allegorical short films behind the brand.
+          </p>
+        </button>
+      </div>
+    </section>
+
+    <!-- All Channels & Platforms Hub -->
+    <section id="channels" class="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+      <div class="rounded-2xl border border-slate-800 bg-surface p-6 sm:p-8">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 class="font-display text-2xl font-bold text-white">All Platforms in One Spot</h2>
+            <p class="mt-1 text-sm text-slate-400">Direct access to every official Red Dad Blue Dad destination.</p>
+          </div>
+          <button id="openLinksModalBtn2" type="button" class="inline-flex items-center gap-2 self-start rounded-xl border border-slate-700 bg-card px-4 py-2 text-xs font-semibold text-slate-200 hover:border-cyanGlow/50 transition-colors">
+            <i data-lucide="link" class="h-3.5 w-3.5 text-cyanGlow"></i>
+            <span>Update Your URLs</span>
+          </button>
+        </div>
+
+        <div id="channelCardsGrid" class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-obsidian py-10">
+    <div class="mx-auto max-w-6xl px-4 text-center sm:px-6">
+      <p class="mx-auto max-w-2xl text-sm italic text-slate-300">
+        &ldquo;Know thy land, know thyself. This red, that blue, and I&rsquo;m your financial freedom fighter, and I&rsquo;m out. Peace.&rdquo;
+      </p>
+      <p class="mt-3 text-xs text-slate-500">
+        &copy; <span id="yearSpan"></span> Red Dad Blue Dad &bull; Created by Rickie
+      </p>
+    </div>
+  </footer>
+
+  <!-- Detail / Synopsis / Missing-Link Modal -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="relative w-full max-w-lg rounded-2xl border border-slate-700 bg-surface p-6 shadow-2xl">
+      <button id="closeDetailModal" type="button" aria-label="Close modal" class="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 hover:bg-card hover:text-white">
+        <i data-lucide="x" class="h-5 w-5"></i>
+      </button>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Edit Links Modal -->
+  <div id="linksModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="relative w-full max-w-lg rounded-2xl border border-slate-700 bg-surface p-6 shadow-2xl">
+      <button id="closeLinksModal" type="button" aria-label="Close modal" class="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 hover:bg-card hover:text-white">
+        <i data-lucide="x" class="h-5 w-5"></i>
+      </button>
+      <h3 class="font-display text-xl font-bold text-white">Customize Your Hub Links</h3>
+      <p class="mt-1 text-xs text-slate-400">Paste your live platform URLs below. Changes save in your browser so you can test every link immediately.</p>
+      <form id="linksForm" class="mt-4 space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Payhip Masterclass URL</label>
+          <input name="payhip" type="url" class="w-full rounded-lg border border-slate-700 bg-card px-3 py-2 text-sm text-white focus:border-blueDad focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">YouTube Channel URL</label>
+          <input name="youtube" type="url" placeholder="https://youtube.com/@..." class="w-full rounded-lg border border-slate-700 bg-card px-3 py-2 text-sm text-white focus:border-blueDad focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">TikTok Profile URL</label>
+          <input name="tiktok" type="url" placeholder="https://tiktok.com/@..." class="w-full rounded-lg border border-slate-700 bg-card px-3 py-2 text-sm text-white focus:border-blueDad focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Podcast Feed / Spotify / Apple URL</label>
+          <input name="podcast" type="url" placeholder="https://..." class="w-full rounded-lg border border-slate-700 bg-card px-3 py-2 text-sm text-white focus:border-blueDad focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Amazon KDP Book URL</label>
+          <input name="kdp" type="url" placeholder="https://amazon.com/dp/..." class="w-full rounded-lg border border-slate-700 bg-card px-3 py-2 text-sm text-white focus:border-blueDad focus:outline-none" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="copyConfigBtn" type="button" class="rounded-lg border border-slate-700 px-3.5 py-2 text-xs font-medium text-slate-300 hover:bg-card">Copy JSON</button>
+          <button type="submit" class="rounded-lg bg-gradient-to-r from-redDad to-blueDad px-4 py-2 text-xs font-semibold text-white hover:opacity-90">Save Links</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden rounded-xl border border-slate-700 bg-card px-4 py-2.5 text-xs font-medium text-white shadow-xl"></div>
+
+  <script>
+    const STORAGE_KEY = 'rdbd_hub_links_v1';
+
+    const DEFAULT_CHANNELS = [
+      { id: 'payhip', name: 'Payhip Masterclass', desc: 'Connect the Dots Bundle', icon: 'graduation-cap', color: 'text-redDad', url: 'https://payhip.com/b/MCZ6K' },
+      { id: 'youtube', name: 'YouTube', desc: 'Deep dives, shorts & explainers', icon: 'youtube', color: 'text-redDad', url: '' },
+      { id: 'tiktok', name: 'TikTok', desc: 'Daily 9:16 Blocky & Timeclock clips', icon: 'clapperboard', color: 'text-cyanGlow', url: '' },
+      { id: 'podcast', name: 'Podcast', desc: 'Cross-chain & financial freedom audio', icon: 'mic', color: 'text-blueDad', url: '' },
+      { id: 'kdp', name: 'Amazon KDP Book', desc: 'The Adventures of Block-E', icon: 'book-open', color: 'text-brass', url: '' }
+    ];
+
+    const MODULES = [
+      {
+        num: 1,
+        title: 'Breaking the Swipe Cycle & Legacy Rails',
+        host: 'Blocky',
+        badgeColor: 'text-cyanGlow bg-cyanGlow/10',
+        summary: 'Exposes the 30-year debt trap, builds a practical 50/30/20 audit, and maps how money actually moves across ACH, Fedwire, FedNow, and ISO 20022.',
+        lessons: ['Lesson 1.1: The 30-Year Debt Trap & 50/30/20 Audit', 'Lesson 1.2: How Money Actually Moves (ACH, Fedwire, FedNow & ISO 20022)']
+      },
+      {
+        num: 2,
+        title: 'Blockchain Infrastructure & Self-Custody',
+        host: 'Blocky & RDBD',
+        badgeColor: 'text-blueDad bg-blueDad/10',
+        summary: 'Demystifies Layer 0 interoperability, cross-chain bridges, stablecoin settlement, and practical self-custody security.',
+        lessons: ['Self-custody fundamentals & wallet security', 'Bridges, stablecoins & real-world banking rails']
+      },
+      {
+        num: 3,
+        title: 'Market Psychology & Investigative Conviction',
+        host: 'Detective Timeclock',
+        badgeColor: 'text-brass bg-brass/10',
+        summary: 'Separates short-term noise from institutional conviction using investigative frameworks and market-psychology case studies.',
+        lessons: ['Reading market cycles without panic', 'Following institutional & on-chain trails']
+      },
+      {
+        num: 4,
+        title: 'No-Code AI Production & Character IP',
+        host: 'Detective Timeclock & Cryptide',
+        badgeColor: 'text-redDad bg-redDad/10',
+        summary: 'Behind-the-scenes workflows for scripting, voice-overs, visual continuity anchors, and building recurring AI characters.',
+        lessons: ['Prompting brand-safe AI video scenes', 'Building recognizable recurring IP']
+      },
+      {
+        num: 5,
+        title: 'Packaging, Distribution & Digital Ownership',
+        host: 'RDBD',
+        badgeColor: 'text-purple-400 bg-purple-400/10',
+        summary: 'Turns educational content into lasting digital assets across video platforms, books, and direct-to-audience storefronts.',
+        lessons: ['Multi-platform packaging (YouTube, TikTok, Podcast)', 'Launching & owning digital products']
+      }
+    ];
+
+    const LIBRARY_ITEMS = [
+      {
+        id: 'btc-29',
+        title: 'Bitcoin Dropped 29%, Dominance & Stablecoins Explained',
+        category: 'Fintech & Blockchain',
+        character: 'Blocky',
+        format: '8-Segment Explainer',
+        summary: 'Breaks down BIP 360 quantum padlocks, Bitcoin dominance as a pizza pie, stablecoin safe harbors, and cross-chain bridges so anyone can understand it.'
+      },
+      {
+        id: 'gold-30t',
+        title: 'The $30 Trillion Shift: What Happens When Gold Moves On-Chain?',
+        category: 'Fintech & Blockchain',
+        character: 'RDBD',
+        format: 'Deep Dive Video',
+        summary: 'Explores what tokenizing global gold reserves means for settlement speed, collateral, and everyday financial sovereignty.'
+      },
+      {
+        id: 'debt-trap',
+        title: 'Cut Up Your Cards & Smash the 30-Year Debt Trap!',
+        category: 'Fintech & Blockchain',
+        character: 'Blocky',
+        format: 'Short Film',
+        summary: 'Tackles revolving credit habits head-on with practical budgeting math and visual storytelling alongside Block-E.'
+      },
+      {
+        id: 'timeclock-breach',
+        title: 'The Timeclock Breach: Solve It Live',
+        category: 'Market Psychology',
+        character: 'Detective Timeclock',
+        format: 'Interactive Mystery',
+        summary: 'A cyber-noir investigation inviting viewers to spot surveillance patterns, verify evidence, and connect the dots.'
+      },
+      {
+        id: 'lobster-illusion',
+        title: 'The Lobster Illusion',
+        category: 'Market Psychology',
+        character: 'Detective Timeclock',
+        format: '60s Allegory',
+        summary: 'A sharp 60-second market-psychology piece examining how comfort inside a shrinking shell keeps people from noticing the heat.'
+      },
+      {
+        id: 'wall-street-23-5',
+        title: 'Wall Street Just Went 23/5!',
+        category: 'Market Psychology',
+        character: 'Cryptide',
+        format: 'Comedic AI Series',
+        summary: 'A 6-segment satirical look at extended stock market hours and how retail attention responds to around-the-clock trading.'
+      },
+      {
+        id: 'archive-01',
+        title: 'The Archive Chronicles — Case 01: Paper Genocide',
+        category: 'History & Economics',
+        character: 'Detective Timeclock',
+        format: 'Documentary',
+        summary: 'Examines colonial classification records and how administrative labels shaped historical narratives and identity.'
+      },
+      {
+        id: 'beyond-label',
+        title: 'Beyond the Label: Uncovering Indigenous Identity in Colonial Records',
+        category: 'History & Economics',
+        character: 'RDBD',
+        format: 'Historical Deep Dive',
+        summary: 'Investigates primary colonial terminology and archival records to trace overlooked indigenous history.'
+      },
+      {
+        id: 'life-by-design',
+        title: 'Life by Design: My Vision of Success & The Empire Realized',
+        category: 'AI & Storytelling',
+        character: 'Cryptide',
+        format: 'Visualization Series',
+        summary: 'A two-part visual storytelling series pairing AI filmmaking with long-term family legacy and creative independence.'
+      }
+    ];
+
+    const state = {
+      activeModule: 1,
+      activeCategory: 'All',
+      activeCharacter: null,
+      searchQuery: '',
+      channels: loadChannels()
+    };
+
+    function loadChannels() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return DEFAULT_CHANNELS.map(ch => ({ ...ch, url: typeof parsed[ch.id] === 'string' ? parsed[ch.id] : ch.url }));
+        }
+      } catch (e) {}
+      return DEFAULT_CHANNELS.map(ch => ({ ...ch }));
+    }
+
+    function saveChannels(urlMap) {
+      state.channels = state.channels.map(ch => ({
+        ...ch,
+        url: typeof urlMap[ch.id] === 'string' ? urlMap[ch.id].trim() : ch.url
+      }));
+      try {
+        const toStore = {};
+        state.channels.forEach(ch => { toStore[ch.id] = ch.url; });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toStore));
+      } catch (e) {}
+      renderChannels();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function openDetailModal(html) {
+      document.getElementById('detailModalBody').innerHTML = html;
+      document.getElementById('detailModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+    }
+
+    function openLinksModal() {
+      const form = document.getElementById('linksForm');
+      state.channels.forEach(ch => {
+        if (form.elements[ch.id]) form.elements[ch.id].value = ch.url || '';
+      });
+      document.getElementById('linksModal').classList.remove('hidden');
+    }
+
+    function closeLinksModal() {
+      document.getElementById('linksModal').classList.add('hidden');
+    }
+
+    function handleChannelClick(channelId) {
+      const ch = state.channels.find(c => c.id === channelId);
+      if (!ch) return;
+      if (ch.url) {
+        window.open(ch.url, '_blank', 'noopener,noreferrer');
+      } else {
+        openDetailModal(`
+          <div class="inline-flex items-center gap-2 rounded-md bg-blueDad/15 px-2.5 py-1 text-xs font-semibold text-blueDad mb-3">
+            <i data-lucide="link" class="h-3.5 w-3.5"></i>
+            <span>LINK NOT SET YET</span>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white">${ch.name}</h3>
+          <p class="mt-2 text-sm text-slate-300">Add your ${ch.name} URL so visitors can jump straight to your ${ch.desc.toLowerCase()} from this button.</p>
+          <div class="mt-5 flex justify-end gap-2">
+            <button type="button" id="modalAddLinkBtn" class="rounded-xl bg-gradient-to-r from-redDad to-blueDad px-4 py-2 text-xs font-semibold text-white hover:opacity-90">Add ${ch.name} URL</button>
+          </div>
+        `);
+        document.getElementById('modalAddLinkBtn').addEventListener('click', () => {
+          closeDetailModal();
+          openLinksModal();
+        });
+      }
+    }
+
+    function renderChannels() {
+      const heroPills = document.getElementById('heroChannelPills');
+      heroPills.innerHTML = state.channels.map(ch => `
+        <button type="button" data-channel="${ch.id}" class="channel-action-btn inline-flex items-center gap-2 rounded-full border ${ch.url ? 'border-slate-700 bg-surface hover:border-slate-500' : 'border-slate-800 bg-surface/60 hover:border-slate-600'} px-3.5 py-1.5 text-xs font-medium text-slate-200 transition-colors">
+          <i data-lucide="${ch.icon}" class="h-3.5 w-3.5 ${ch.color}"></i>
+          <span>${ch.name}</span>
+          ${ch.url ? '<i data-lucide="external-link" class="h-3 w-3 text-slate-400"></i>' : '<span class="text-[10px] text-slate-500">(Add URL)</span>'}
+        </button>
+      `).join('');
+
+      const grid = document.getElementById('channelCardsGrid');
+      grid.innerHTML = state.channels.map(ch => `
+        <button type="button" data-channel="${ch.id}" class="channel-action-btn flex items-center justify-between rounded-xl border border-slate-800 bg-card p-4 text-left hover:border-slate-600 transition-colors">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-surface border border-slate-800">
+              <i data-lucide="${ch.icon}" class="h-5 w-5 ${ch.color}"></i>
+            </div>
+            <div>
+              <div class="font-display text-sm font-bold text-white">${ch.name}</div>
+              <div class="text-xs text-slate-400">${ch.desc}</div>
+            </div>
+          </div>
+          <span class="rounded-md px-2 py-1 text-[11px] font-medium ${ch.url ? 'bg-emerald-500/10 text-emerald-400' : 'bg-slate-800 text-slate-400'}">
+            ${ch.url ? 'Live' : 'Set URL'}
+          </span>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.channel-action-btn').forEach(btn => {
+        btn.addEventListener('click', () => handleChannelClick(btn.dataset.channel));
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderModules() {
+      const tabsEl = document.getElementById('moduleTabs');
+      tabsEl.innerHTML = MODULES.map(m => `
+        <button type="button" data-mod="${m.num}" class="mod-tab rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${state.activeModule === m.num ? 'bg-gradient-to-r from-redDad to-blueDad text-white' : 'border border-slate-700 bg-card text-slate-300 hover:text-white'}">
+          Mod ${m.num}
+        </button>
+      `).join('');
+
+      const active = MODULES.find(m => m.num === state.activeModule) || MODULES[0];
+      document.getElementById('moduleDetail').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Module ${active.num}</span>
+          <span class="rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${active.badgeColor}">Host: ${active.host}</span>
+        </div>
+        <h3 class="mt-2 font-display text-lg font-bold text-white">${active.title}</h3>
+        <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">${active.summary}</p>
+        <ul class="mt-3 space-y-1.5 border-t border-slate-800 pt-3">
+          ${active.lessons.map(l => `
+            <li class="flex items-start gap-2 text-xs text-slate-300">
+              <i data-lucide="check-circle-2" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyanGlow"></i>
+              <span>${l}</span>
+            </li>
+          `).join('')}
+        </ul>
+      `;
+
+      document.querySelectorAll('.mod-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeModule = Number(btn.dataset.mod);
+          renderModules();
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderLibrary() {
+      const categories = ['All', 'Fintech & Blockchain', 'Market Psychology', 'History & Economics', 'AI & Storytelling'];
+      const filtersEl = document.getElementById('categoryFilters');
+
+      filtersEl.innerHTML = categories.map(cat => `
+        <button type="button" data-cat="${cat}" class="cat-pill rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${state.activeCategory === cat ? 'bg-white text-obsidian font-semibold' : 'border border-slate-700 bg-surface text-slate-300 hover:border-slate-500'}">
+          ${cat}
+        </button>
+      `).join('') + (state.activeCharacter ? `
+        <button type="button" id="clearCharBtn" class="inline-flex items-center gap-1 rounded-full border border-cyanGlow/50 bg-cyanGlow/10 px-3 py-1.5 text-xs font-medium text-cyanGlow">
+          <span>Cast: ${state.activeCharacter}</span>
+          <i data-lucide="x" class="h-3 w-3"></i>
+        </button>
+      ` : '');
+
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = LIBRARY_ITEMS.filter(item => {
+        const matchCat = state.activeCategory === 'All' || item.category === state.activeCategory;
+        const matchChar = !state.activeCharacter || item.character === state.activeCharacter;
+        const matchQ = !q || item.title.toLowerCase().includes(q) || item.summary.toLowerCase().includes(q) || item.character.toLowerCase().includes(q);
+        return matchCat && matchChar && matchQ;
+      });
+
+      const gridEl = document.getElementById('libraryGrid');
+      const emptyEl = document.getElementById('libraryEmpty');
+
+      if (!filtered.length) {
+        gridEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+      } else {
+        emptyEl.classList.add('hidden');
+        gridEl.innerHTML = filtered.map(item => `
+          <article data-item-id="${item.id}" class="library-card cursor-pointer rounded-2xl border border-slate-800 bg-surface p-5 hover:border-slate-600 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="rounded-md bg-card px-2 py-0.5 font-medium text-blueDad">${item.category}</span>
+                <span class="text-slate-400">${item.format}</span>
+              </div>
+              <h3 class="mt-3 font-display text-base font-bold leading-snug text-white">${item.title}</h3>
+              <p class="mt-2 text-xs leading-relaxed text-slate-400">${item.summary}</p>
+            </div>
+            <div class="mt-4 flex items-center justify-between border-t border-slate-800/80 pt-3 text-xs">
+              <span class="font-medium text-slate-300">Featuring: ${item.character}</span>
+              <span class="inline-flex items-center gap-1 text-cyanGlow font-medium">Details <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i></span>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeCategory = btn.dataset.cat;
+          renderLibrary();
+        });
+      });
+
+      const clearBtn = document.getElementById('clearCharBtn');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          state.activeCharacter = null;
+          renderLibrary();
+        });
+      }
+
+      document.querySelectorAll('.library-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const item = LIBRARY_ITEMS.find(i => i.id === card.dataset.itemId);
+          if (!item) return;
+          openDetailModal(`
+            <div class="text-xs font-semibold text-blueDad mb-2">${item.category} &bull; ${item.format}</div>
+            <h3 class="font-display text-xl font-bold text-white">${item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">${item.summary}</p>
+            <div class="mt-4 rounded-xl border border-slate-800 bg-card p-3 text-xs text-slate-300">
+              <strong>Featured Host / Cast:</strong> ${item.character}
+            </div>
+            <div class="mt-5 flex flex-wrap justify-end gap-2">
+              <button type="button" data-channel="youtube" class="modal-watch-btn rounded-xl bg-redDad px-4 py-2 text-xs font-semibold text-white hover:opacity-90">Watch on YouTube</button>
+              <button type="button" data-channel="tiktok" class="modal-watch-btn rounded-xl border border-slate-700 bg-card px-4 py-2 text-xs font-semibold text-white hover:border-slate-500">View on TikTok</button>
+            </div>
+          `);
+          document.querySelectorAll('.modal-watch-btn').forEach(b => {
+            b.addEventListener('click', () => handleChannelClick(b.dataset.channel));
+          });
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Event Wiring
+    document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => document.getElementById('mobileMenu').classList.add('hidden'));
+    });
+
+    document.getElementById('librarySearch').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderLibrary();
+    });
+
+    document.querySelectorAll('.character-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const char = card.dataset.character;
+        state.activeCharacter = state.activeCharacter === char ? null : char;
+        state.activeCategory = 'All';
+        renderLibrary();
+        document.getElementById('library').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    document.getElementById('openBookSynopsisBtn').addEventListener('click', () => {
+      openDetailModal(`
+        <div class="inline-flex items-center gap-2 rounded-md bg-blueDad/15 px-2.5 py-1 text-xs font-semibold text-blueDad mb-2">
+          <i data-lucide="book-open" class="h-3.5 w-3.5"></i>
+          <span>AMAZON KDP EDITION</span>
+        </div>
+        <h3 class="font-display text-xl font-bold text-white">The Adventures of Block-E</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-300">
+          Written and published by Rickie under the Red Dad Blue Dad banner, this book introduces artificial intelligence and blockchain concepts through engaging storytelling and Block-E's curiosity-driven adventures.
+        </p>
+        <div class="mt-5 flex justify-end">
+          <button type="button" id="modalBookGoBtn" class="rounded-xl bg-blueDad px-4 py-2 text-xs font-semibold text-white hover:bg-blue-500">Go to Amazon Listing</button>
+        </div>
+      `);
+      document.getElementById('modalBookGoBtn').addEventListener('click', () => handleChannelClick('kdp'));
+    });
+
+    document.getElementById('closeDetailModal').addEventListener('click', closeDetailModal);
+    document.getElementById('detailModal').addEventListener('click', (e) => {
+      if (e.target.id === 'detailModal') closeDetailModal();
+    });
+
+    document.getElementById('openLinksModalBtn').addEventListener('click', openLinksModal);
+    document.getElementById('openLinksModalBtn2').addEventListener('click', openLinksModal);
+    document.getElementById('closeLinksModal').addEventListener('click', closeLinksModal);
+    document.getElementById('linksModal').addEventListener('click', (e) => {
+      if (e.target.id === 'linksModal') closeLinksModal();
+    });
+
+    document.getElementById('linksForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const urlMap = {};
+      for (const [k, v] of formData.entries()) urlMap[k] = v;
+      saveChannels(urlMap);
+      closeLinksModal();
+      showToast('Links updated and saved in your browser.');
+    });
+
+    document.getElementById('copyConfigBtn').addEventListener('click', () => {
+      const formData = new FormData(document.getElementById('linksForm'));
+      const obj = {};
+      for (const [k, v] of formData.entries()) obj[k] = v;
+      const text = JSON.stringify(obj, null, 2);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Link config copied to clipboard.')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Link config copied to clipboard.'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // Initial Render
+    renderChannels();
+    renderModules();
+    renderLibrary();
+  </script>
+</body>
+</html>
+```
